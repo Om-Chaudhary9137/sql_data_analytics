@@ -19,7 +19,7 @@ The scripts use **MySQL**, a sales fact table, customer and product dimension ta
 - [Key analytics and business rules](#key-analytics-and-business-rules)
 - [Getting started](#getting-started)
 - [Data quality and known issues](#data-quality-and-known-issues)
-- [Next steps](#next-steps)
+
 
 ## Project objectives
 
@@ -57,7 +57,7 @@ The SQL files reference the `datawarehouseanalytics` database and three core tab
 | `dim_customers` | Customer attributes | `customer_key`, `customer_number`, names, country, gender, birthdate |
 | `dim_products` | Product attributes | `product_key`, `product_name`, category, subcategory, maintenance, cost |
 
-**Logical joins**
+### Logical joins
 
 - `fact_sales.customer_key = dim_customers.customer_key`
 - `fact_sales.product_key = dim_products.product_key`
@@ -105,7 +105,7 @@ The script names below match the reviewed SQL files. The intended workflow is nu
 
 ### Examples of SQL analyses
 
-**Monthly revenue**
+#### Monthly revenue
 
 ```sql
 SELECT
@@ -119,7 +119,7 @@ GROUP BY DATE_FORMAT(order_date, '%Y-%m')
 ORDER BY sales_month;
 ```
 
-**Category revenue contribution**
+#### Category revenue contribution
 
 ```sql
 WITH category_sales AS (
@@ -266,16 +266,3 @@ These were found during analysis of the provided scripts and prior comparison of
 
 **Validation matters:** Excluding invalid-date rows may cause date-based analyses to differ from all-time sales totals. Do not interpret this as a discrepancy until the source data is reconciled.
 
-## Next steps
-
-- [ ] Fix syntax and date-formatting issues identified above.
-- [ ] Validate source CSV mapping, null values, and zero dates.
-- [ ] Add primary/foreign key constraints if data quality permits.
-- [ ] Reconcile sales, quantity, and customer measures across reports.
-- [ ] Document dataset provenance and redistribution rights.
-- [ ] Save reproducible query results and optional report screenshots.
-- [ ] Optionally connect reusable MySQL views to Power BI for dashboarding.
-
-## Dataset attribution & licensing
-
-Before distributing any CSV datasets, add the original source link and confirm its license. Add a separate `LICENSE` file if you want to grant others permission to reuse your own SQL code.
