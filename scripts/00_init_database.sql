@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS DataWarehouseAnalytics.dim_products(
     category_id VARCHAR(50),
     category VARCHAR(50),
     subcategory VARCHAR(50),
-    cost_ INT,
+    maintenance VARCHAR(50),
+    cost INT,
     product_line VARCHAR(50),
     start_date DATE
 );
@@ -66,7 +67,7 @@ LOAD DATA LOCAL INFILE "C:/Users/navee/Downloads/sql-data-analytics/datasets/dim
 INTO TABLE DataWarehouseAnalytics.dim_customers
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
 
@@ -76,7 +77,7 @@ LOAD DATA LOCAL INFILE "C:/Users/navee/Downloads/sql-data-analytics/datasets/dim
 INTO TABLE DataWarehouseAnalytics.dim_products
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
 TRUNCATE TABLE datawarehouseanalytics.fact_sales;
@@ -85,6 +86,6 @@ LOAD DATA LOCAL INFILE "C:/Users/navee/Downloads/sql-data-analytics/datasets/fac
 INTO TABLE datawarehouseanalytics.fact_sales
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
-LINES TERMINATED BY '\n'
+LINES TERMINATED BY '\r\n'
 IGNORE 1 ROWS;
 
