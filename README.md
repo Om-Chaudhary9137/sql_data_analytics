@@ -20,7 +20,6 @@ The scripts use **MySQL**, a sales fact table, customer and product dimension ta
 - [Getting started](#getting-started)
 - [Data quality and known issues](#data-quality-and-known-issues)
 
-
 ## Project objectives
 
 The analyses explore questions such as:
@@ -265,4 +264,3 @@ These were found during analysis of the provided scripts and prior comparison of
 | KPI definition (12–13) | `PERIOD_DIFF` counts month boundaries; zero-lifespan handling is a business assumption | Clearly document the metric interpretation |
 
 **Validation matters:** Excluding invalid-date rows may cause date-based analyses to differ from all-time sales totals. Do not interpret this as a discrepancy until the source data is reconciled.
-
