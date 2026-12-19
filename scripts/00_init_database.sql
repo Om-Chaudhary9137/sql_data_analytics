@@ -1,4 +1,4 @@
--- Active: 1797596449188@@127.0.0.1@3306@mysql
+-- Active: 1797596449188@@127.0.0.1@3306@datawarehouseanalytics
 /* =============================================================
 Create Database and Schemas
 =============================================================
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS DataWarehouseAnalytics.dim_products(
     category_id VARCHAR(50),
     category VARCHAR(50),
     subcategory VARCHAR(50),
-    cost INT,
+    cost_ INT,
     product_line VARCHAR(50),
     start_date DATE
 );
